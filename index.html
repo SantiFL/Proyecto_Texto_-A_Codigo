@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Markdown to HTML Converter</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: space-around; }
+        textarea, #html-output { width: 45%; height: 500px; border: 1px solid #ccc; padding: 10px; }
+        #html-output { overflow: auto; }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Markdown Input</h2>
+        <textarea id="markdown-input"></textarea>
+        <br>
+        <button onclick="convert()">Convert to HTML</button>
+    </div>
+    <div>
+        <h2>HTML Output</h2>
+        <div id="html-output"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

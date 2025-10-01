@@ -6,8 +6,12 @@ import java.io.IOException;
 
 public class Leer_Linea_x_Linea {
     public static void main(String[] args) {
-        String rutaArchivo = "Ejemplo_1.md";  // entrada
-        String salida      = "Salida1.html";  // salida
+        if (args.length < 2) {
+            System.err.println("Usage: java Leer_Linea_x_Linea <input.md> <output.html>");
+            return;
+        }
+        String rutaArchivo = args[0];  // entrada
+        String salida      = args[1];  // salida
 
         StringBuilder body = new StringBuilder();
 
@@ -125,7 +129,7 @@ public class Leer_Linea_x_Linea {
                 // -------------------------
                 int h = nivelTitulo(t);
                 if (h >= 1) {
-                    String texto = t.substring(h + 1); // saltea '#'*h + espacio
+                    String texto = t.substring(h + 1); // saltea '#' *h + espacio
                     body.append("<h").append(h).append(">")
                         .append(procesarInline(texto))
                         .append("</h").append(h).append(">\n");
